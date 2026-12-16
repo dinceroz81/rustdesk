@@ -130,7 +130,7 @@ jobs:
           mkdir ./rustdesk/drivers
           mv -Force .\rustdesk_printer_driver_v4-1.4 ./rustdesk/drivers/RustDeskPrinterDriver
           Expand-Archive printer_driver_adapter.zip -DestinationPath .
-          mv -Force .\printer_driver_adapter/* ./rustdesk/drivers/RustDeskPrinterDriver/
+          mv -Force .\printer_driver_adapter.dll ./rustdesk
 
       - name: Copy Runner.res
         shell: bash
