@@ -146,13 +146,17 @@ jobs:
           name: topmostwindow-artifacts-x64
           path: "./rustdesk"
 
+      - name: Rename binary to match APP_NAME
+        run: |
+          Move-Item -Force "./rustdesk/rustdesk.exe" "./rustdesk/${{ inputs.app_name }}.exe"
+
       - name: Build portable executable
         shell: bash
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e "../../rustdesk/${{ inputs.app_name }}.exe"
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/MiniBilisim-Destek-${{ env.VERSION }}-x86_64.exe
@@ -172,7 +176,7 @@ jobs:
       - name: Build MSI installer
         run: |
           pushd ./res/msi
-          python preprocess.py --arp -d ../../rustdesk
+          python preprocess.py --arp --app-name "${{ inputs.app_name }}" -m "${{ inputs.app_name }}" -d ../../rustdesk
           nuget restore msi.sln
           msbuild msi.sln -p:Configuration=Release -p:Platform=x64 /p:TargetVersion=Windows10
           $msi = Get-ChildItem ./Package/bin/*/Release/en-us/Package.msi | Select-Object -First 1

@@ -65,6 +65,8 @@ def patch_runner_rc() -> None:
             f'"FileDescription", "{FILE_DESC}"',
         ),
         ('"ProductName", "RustDesk"', f'"ProductName", "{APP_NAME}"'),
+        ('"InternalName", "rustdesk"', f'"InternalName", "{APP_NAME}"'),
+        ('"OriginalFilename", "rustdesk.exe"', f'"OriginalFilename", "{APP_NAME}.exe"'),
         (
             '"LegalCopyright", "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."',
             f'"LegalCopyright", "Copyright © 2026 {COMPANY_NAME}. All rights reserved."',
