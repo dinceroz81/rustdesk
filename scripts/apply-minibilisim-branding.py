@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 RENDEZVOUS_SERVER = (os.environ.get("RENDEZVOUS_SERVER") or "88.248.180.233").strip()
+API_SERVER = (os.environ.get("API_SERVER") or "https://rustdesk.minibilisim.com.tr:21443").strip()
 RS_PUB_KEY = (
     os.environ.get("RS_PUB_KEY") or "g8W1DgjfvKNVg8rHBxm99qRY66XntHQ5rZFSkZ4JWEI="
 ).strip()
@@ -110,7 +111,19 @@ def apply_branding_icons() -> None:
             print(f"Copied {svg} -> {dst}")
 
 
+def patch_common_rs() -> None:
+    common_path = ROOT / "src" / "common.rs"
+    text = common_path.read_text(encoding="utf-8")
+    target = '"https://admin.rustdesk.com".to_owned()'
+    if target not in text:
+        raise RuntimeError("Could not find default API server in src/common.rs")
+    text_new = text.replace(target, f'"{API_SERVER}".to_owned()', 1)
+    common_path.write_text(text_new, encoding="utf-8")
+    print(f"Patched {common_path}: api_server={API_SERVER}")
+
+
 if __name__ == "__main__":
     patch_config_rs()
+    patch_common_rs()
     patch_runner_rc()
     apply_branding_icons()

@@ -11,6 +11,10 @@ on:
         description: "RustDesk ID/Relay sunucu IP veya alan adi"
         required: true
         default: "88.248.180.233"
+      api_server:
+        description: "RustDesk API sunucu adresi"
+        required: true
+        default: "https://rustdesk.minibilisim.com.tr:21443"
 
 env:
   SCITER_RUST_VERSION: "1.75"
@@ -47,6 +51,7 @@ jobs:
       - name: Apply MiniBilisim branding and server config
         env:
           RENDEZVOUS_SERVER: ${{ inputs.rendezvous_server }}
+          API_SERVER: ${{ inputs.api_server }}
           APP_NAME: ${{ inputs.app_name }}
         run: python scripts/apply-minibilisim-branding.py
 
